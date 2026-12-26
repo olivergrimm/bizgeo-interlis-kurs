@@ -20,4 +20,6 @@ Danach `site/` mit committen und pushen.
 
 ## Lizenz
 
-Die MIT-Lizenz in `LICENSE` gilt für den Code (Templates, Skripte, Konfiguration). Die Kursinhalte in `docs-biz-geo/` und `site/` sind davon ausgenommen.
+- **Kursinhalte** (Texte, Übungen und Musterlösungen in `docs-biz-geo/` und deren Darstellung in `site/`): © 2026 Oliver Grimm, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de), Volltext in `LICENSE-content`.
+- **Code** (Templates, Skripte, Konfiguration): MIT, siehe `LICENSE`.
+- Mitgelieferte Drittkomponenten in `site/site-assets/` stehen unter ihren eigenen Lizenzen.
