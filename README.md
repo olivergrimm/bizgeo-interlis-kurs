@@ -2,6 +2,10 @@
 
 Übungen zum INTERLIS-Kurs «Die Daten sind das Modellieren wert»: https://olivergrimm.github.io/bizgeo-interlis-kurs/
 
+## Quelle
+
+Dieses Projekt basiert auf [learn_interlis_guru](https://github.com/edigonzales/learn_interlis_guru) von [edigonzales](https://github.com/edigonzales) (MIT-Lizenz). Daraus stammen der Aufbau mit Thoth Biblios und den INTERLIS-Labs sowie das Seitentemplate.
+
 ## Ändern und veröffentlichen
 
 Die Quellen liegen in `docs-biz-geo/`, die fertige Website in `site/`. GitHub veröffentlicht nur `site/`, gebaut wird lokal:
