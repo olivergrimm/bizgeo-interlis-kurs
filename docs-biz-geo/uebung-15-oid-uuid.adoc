@@ -1,0 +1,6 @@
+= Übung 15: OID als UUID
+:doctype: book
+
+Erzeuge in PowerShell mit New-Guid einige GUIDs.
+
+interlis-lab::labs/uebung-15-oid-uuid.json[storage-key=bizgeo-ue15-oid-uuid,title="Übung 15: OID als UUID"]

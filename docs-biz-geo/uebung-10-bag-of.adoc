@@ -1,0 +1,6 @@
+= Übung 10: Windangabe mit BAG OF
+:doctype: book
+
+Ersetze das Attribut Wind durch Windwerte: eine Menge von 0 bis 6 Windangaben.
+
+interlis-lab::labs/uebung-10-bag-of.json[storage-key=bizgeo-ue10-bag-of,title="Übung 10: Windangabe mit BAG OF"]

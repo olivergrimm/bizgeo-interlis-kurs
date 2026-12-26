@@ -1,0 +1,45 @@
+{
+  "id": "bizgeo-02-aufzaehlungen",
+  "title": "Aufzählungen",
+  "type": "guided",
+  "level": "beginner",
+  "goal": "Du kannst Aufzählungen mit FINAL, ORDERED und CIRCULAR modellieren.",
+  "explanation": "Eine Aufzählung legt die erlaubten Werte fest. FINAL verbietet spätere Ergänzungen, ORDERED hält die Reihenfolge fest (blau < rot < schwarz) und CIRCULAR sagt, dass nach dem letzten Wert wieder der erste kommt, wie bei Himmelsrichtungen.",
+  "task": "Ergänze: Bergbahn.Art (Zahnradbahn, Standseilbahn, Luftseilbahn, Skilift, Sessellift, Gondelbahn), Piste.Schwierigkeitsgrad (Pflicht: blau, rot, schwarz; FINAL und ORDERED) und Zustandsmeldung.Windrichtung (N, NE, E, SE, S, SW, W, NW; CIRCULAR).",
+  "initialCode": "INTERLIS 2.4;\n\nMODEL Ilistal (de) AT \"https://example.com\" VERSION \"2026-01-12\" =\n  TOPIC Bergbahnen =\n    CLASS Bergbahn =\n      Name : MANDATORY TEXT*100;\n      !! TODO: Art als Aufzählung\n    END Bergbahn;\n\n    CLASS Piste =\n      !! TODO: Schwierigkeitsgrad (Pflicht, FINAL, ORDERED)\n    END Piste;\n\n    CLASS Zustandsmeldung =\n      !! TODO: Windrichtung (CIRCULAR)\n    END Zustandsmeldung;\n  END Bergbahnen;\nEND Ilistal.\n",
+  "hints": [
+    {
+      "text": "Die Werte stehen in Klammern, durch Kommas getrennt: Art : (Zahnradbahn, Standseilbahn, ...);"
+    },
+    {
+      "text": "FINAL steht am letzten Wert: (blau, rot, schwarz: FINAL) ORDERED"
+    },
+    {
+      "text": "CIRCULAR steht nach der schliessenden Klammer: (N, NE, E, SE, S, SW, W, NW) CIRCULAR;"
+    }
+  ],
+  "solution": "INTERLIS 2.4;\n\nMODEL Ilistal (de) AT \"https://example.com\" VERSION \"2026-01-12\" =\n  TOPIC Bergbahnen =\n    CLASS Bergbahn =\n      Name : MANDATORY TEXT*100;\n      Art : (Zahnradbahn, Standseilbahn, Luftseilbahn, Skilift, Sessellift, Gondelbahn);\n    END Bergbahn;\n\n    CLASS Piste =\n      Schwierigkeitsgrad : MANDATORY (blau, rot, schwarz: FINAL) ORDERED;\n    END Piste;\n\n    CLASS Zustandsmeldung =\n      Windrichtung : (N, NE, E, SE, S, SW, W, NW) CIRCULAR;\n    END Zustandsmeldung;\n  END Bergbahnen;\nEND Ilistal.\n",
+  "checks": [
+    {
+      "type": "ili2c-compiles"
+    },
+    {
+      "type": "contains-text",
+      "text": "Art : (Zahnradbahn, Standseilbahn, Luftseilbahn, Skilift, Sessellift, Gondelbahn);",
+      "message": "Die Aufzählung für Art fehlt noch oder ist unvollständig."
+    },
+    {
+      "type": "contains-text",
+      "text": "(blau, rot, schwarz: FINAL) ORDERED",
+      "message": "Der Schwierigkeitsgrad braucht FINAL und ORDERED."
+    },
+    {
+      "type": "contains-text",
+      "text": "(N, NE, E, SE, S, SW, W, NW) CIRCULAR;",
+      "message": "Die Windrichtung muss zyklisch (CIRCULAR) sein."
+    }
+  ],
+  "reflection": {
+    "question": "Warum kann eine zyklische Aufzählung wie die Windrichtung in einer Erweiterung nie ergänzt werden?"
+  }
+}

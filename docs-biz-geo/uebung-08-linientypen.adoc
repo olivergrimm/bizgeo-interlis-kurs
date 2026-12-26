@@ -1,0 +1,6 @@
+= Übung 8: Linientypen hinterfragen
+:doctype: book
+
+Hinterfrage den Linientyp aller Linien-Attribute.
+
+interlis-lab::labs/uebung-08-linientypen.json[storage-key=bizgeo-ue08-linientypen,title="Übung 8: Linientypen hinterfragen"]

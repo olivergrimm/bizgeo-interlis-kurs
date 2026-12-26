@@ -1,0 +1,6 @@
+= Übung 6: Vererbung der IhBBergbahn
+:doctype: book
+
+Kommentiere alle Sprachelemente, die dafür sorgen, dass IhBBergbahn die Klasse Bergbahn des Modells NatTour erweitert.
+
+interlis-lab::labs/uebung-06-vererbung-kommentieren.json[storage-key=bizgeo-ue06-vererbung-kommentieren,title="Übung 6: Vererbung der IhBBergbahn"]

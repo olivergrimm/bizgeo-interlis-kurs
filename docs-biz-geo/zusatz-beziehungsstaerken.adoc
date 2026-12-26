@@ -1,0 +1,6 @@
+= Zusatzübung 5: Assoziation, Aggregation, Komposition
+:doctype: book
+
+Betreiberin, Masten und Konzernstruktur: drei Beziehungen mit unterschiedlicher Stärke.
+
+interlis-lab::labs/zusatz-beziehungsstaerken.json[storage-key=bizgeo-06-beziehungsstaerken,title="Zusatzübung 5: Assoziation, Aggregation, Komposition"]

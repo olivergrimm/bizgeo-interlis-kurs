@@ -1,0 +1,6 @@
+= Übung 2: Ahland.ili kommentieren
+:doctype: book
+
+Identifiziere in Ahland die bisher kennengelernten Sprachelemente (MODEL, DOMAIN, STRUCTURE, ABSTRACT, EXTENDS, EXTENDED, MANDATORY, Einheiten) und erläutere sie mit Kommentaren.
+
+interlis-lab::labs/uebung-02-ahland-kommentieren.json[storage-key=bizgeo-ue02-ahland-kommentieren,title="Übung 2: Ahland.ili kommentieren"]

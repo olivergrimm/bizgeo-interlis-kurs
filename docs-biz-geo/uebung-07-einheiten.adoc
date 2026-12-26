@@ -1,0 +1,6 @@
+= Übung 7: Einheiten
+:doctype: book
+
+Woher stammt die beim Attribut Preis verwendete Einheit, und welche Alternativen hätten bestanden? Definiere dann im Modell IlisTour die eigene Währung Taler und verwende sie für den Preis.
+
+interlis-lab::labs/uebung-07-einheiten.json[storage-key=bizgeo-ue07-einheiten,title="Übung 7: Einheiten"]

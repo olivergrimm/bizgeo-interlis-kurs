@@ -1,0 +1,37 @@
+{
+  "id": "bizgeo-ue15-oid-uuid",
+  "title": "Übung 15: OID als UUID",
+  "type": "guided",
+  "level": "intermediate",
+  "goal": "Du kannst für ein Thema UUIDs als Objekt- und Basket-ID festlegen.",
+  "explanation": "Eine UUID ist eine 128-Bit-Zahl, die praktisch weltweit eindeutig ist und ohne zentrale Vergabestelle erzeugt werden kann.",
+  "task": "Erzeuge in PowerShell mit New-Guid einige GUIDs. Lege dann fest, dass im Thema Bergbahnen Objekte und Baskets eine UUID tragen.",
+  "initialCode": "INTERLIS 2.4;\n\nMODEL NatTour (de) AT \"http://www.interlis.ch/models/ahland\" VERSION \"2026-01\" =\n  TOPIC Bergbahnen =\n    CLASS Bergbahn =\n      Name: MANDATORY TEXT*100;\n    END Bergbahn;\n  END Bergbahnen;\nEND NatTour.\n",
+  "hints": [
+    {
+      "text": "Die Angaben stehen direkt am Anfang des TOPIC."
+    },
+    {
+      "text": "BASKET OID AS ... kommt vor OID AS ..."
+    }
+  ],
+  "solution": "INTERLIS 2.4;\n\nMODEL NatTour (de) AT \"http://www.interlis.ch/models/ahland\" VERSION \"2026-01\" =\n  TOPIC Bergbahnen =\n    BASKET OID AS INTERLIS.UUIDOID;\n    OID AS INTERLIS.UUIDOID;\n\n    CLASS Bergbahn =\n      Name: MANDATORY TEXT*100;\n    END Bergbahn;\n  END Bergbahnen;\nEND NatTour.\n",
+  "checks": [
+    {
+      "type": "ili2c-compiles"
+    },
+    {
+      "type": "contains-text",
+      "text": "BASKET OID AS INTERLIS.UUIDOID;",
+      "message": "Die Basket-ID ist noch keine UUID."
+    },
+    {
+      "type": "contains-text",
+      "text": "    OID AS INTERLIS.UUIDOID;",
+      "message": "Die Objekt-ID ist noch keine UUID."
+    }
+  ],
+  "reflection": {
+    "question": "Welche Vor- und Nachteile hat eine UUID gegenüber einer OID mit Präfix?"
+  }
+}

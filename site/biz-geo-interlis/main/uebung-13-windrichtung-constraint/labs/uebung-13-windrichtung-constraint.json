@@ -1,0 +1,37 @@
+{
+  "id": "bizgeo-ue13-windrichtung-constraint",
+  "title": "Übung 13: Constraint zur Windrichtung",
+  "type": "challenge",
+  "level": "advanced",
+  "goal": "Du kannst eine fachliche Regel als Konsistenzbedingung formulieren.",
+  "explanation": "Ein MANDATORY CONSTRAINT muss für jedes Objekt erfüllt sein. DEFINED prüft, ob ein Wert vorhanden ist, => bedeutet «daraus folgt».",
+  "task": "Ergänze in Zustandsmeldung eine zwingende Bedingung: Ist die Windstärke grösser als 0, muss eine Windrichtung angegeben sein. Welche Implementierungs-Varianten bestehen?",
+  "initialCode": "INTERLIS 2.4;\n\n!! ===== Ersatzmodelle: stark vereinfacht, bitte nicht ändern =====\n!! Der Compiler im Browser kann die offiziellen Basismodelle nicht laden.\n\nTYPE MODEL Units (en) AT \"http://www.interlis.ch/models\" VERSION \"2012-02-20\" =\n  UNIT\n    Minute [min] = 60 [INTERLIS.s];\n    Hour [h] = 60 [min];\n    Day [d] = 24 [h];\n    Kilometer [km] = 1000 [INTERLIS.m];\n    Velocity (ABSTRACT) = (INTERLIS.LENGTH/INTERLIS.TIME);\n    Kilometer_per_Hour [kmh] EXTENDS Velocity = (km/h);\n    Degree_Celsius [oC] = FUNCTION // oC+273.15 // [INTERLIS.K];\n    CountedObjects EXTENDS INTERLIS.DIMENSIONLESS;\n    Percent = 0.01 [CountedObjects];\n    SwissFrancs [CHF] EXTENDS INTERLIS.MONEY;\nEND Units.\n\n!! ===== Ab hier beginnt die Übung =====\n\nMODEL IlisTour (de) AT \"http://www.interlis.ch/models/ahland\" VERSION \"2026-01\" =\n  IMPORTS Units;\n\n  TOPIC IhBAktuell =\n    STRUCTURE Windangabe =\n      Windrichtung: (N, NE, E, SE, S, SW, W, NW) CIRCULAR;\n      Windgeschwindigkeit: MANDATORY 0 .. 200 [Units.kmh];\n    END Windangabe;\n\n    CLASS Zustandsmeldung =\n      Temperatur: MANDATORY -30 .. 50 [Units.oC];\n      Wind: Windangabe;\n      Erfasst: MANDATORY INTERLIS.XMLDateTime;\n    END Zustandsmeldung;\n  END IhBAktuell;\nEND IlisTour.\n",
+  "hints": [
+    {
+      "text": "In der Klasse erreichst du die Werte der Struktur mit Wind->..."
+    },
+    {
+      "text": "A => B lässt sich auch als NOT(A) OR B schreiben."
+    }
+  ],
+  "solution": "INTERLIS 2.4;\n\n!! ===== Ersatzmodelle: stark vereinfacht, bitte nicht ändern =====\n!! Der Compiler im Browser kann die offiziellen Basismodelle nicht laden.\n\nTYPE MODEL Units (en) AT \"http://www.interlis.ch/models\" VERSION \"2012-02-20\" =\n  UNIT\n    Minute [min] = 60 [INTERLIS.s];\n    Hour [h] = 60 [min];\n    Day [d] = 24 [h];\n    Kilometer [km] = 1000 [INTERLIS.m];\n    Velocity (ABSTRACT) = (INTERLIS.LENGTH/INTERLIS.TIME);\n    Kilometer_per_Hour [kmh] EXTENDS Velocity = (km/h);\n    Degree_Celsius [oC] = FUNCTION // oC+273.15 // [INTERLIS.K];\n    CountedObjects EXTENDS INTERLIS.DIMENSIONLESS;\n    Percent = 0.01 [CountedObjects];\n    SwissFrancs [CHF] EXTENDS INTERLIS.MONEY;\nEND Units.\n\n!! ===== Ab hier beginnt die Übung =====\n\nMODEL IlisTour (de) AT \"http://www.interlis.ch/models/ahland\" VERSION \"2026-01\" =\n  IMPORTS Units;\n\n  TOPIC IhBAktuell =\n    STRUCTURE Windangabe =\n      Windrichtung: (N, NE, E, SE, S, SW, W, NW) CIRCULAR;\n      Windgeschwindigkeit: MANDATORY 0 .. 200 [Units.kmh];\n    END Windangabe;\n\n    CLASS Zustandsmeldung =\n      Temperatur: MANDATORY -30 .. 50 [Units.oC];\n      Wind: Windangabe;\n      Erfasst: MANDATORY INTERLIS.XMLDateTime;\n    !! Variante 2 (in der Klasse). Variante 1 steht in der Struktur:\n    !! Windgeschwindigkeit == 0 OR DEFINED(Windrichtung)\n    MANDATORY CONSTRAINT CheckWindComplete:\n      Wind->Windgeschwindigkeit > 0 => DEFINED(Wind->Windrichtung);\n    END Zustandsmeldung;\n  END IhBAktuell;\nEND IlisTour.\n",
+  "checks": [
+    {
+      "type": "ili2c-compiles"
+    },
+    {
+      "type": "contains-text",
+      "text": "MANDATORY CONSTRAINT",
+      "message": "Die zwingende Konsistenzbedingung fehlt."
+    },
+    {
+      "type": "contains-text",
+      "text": "DEFINED(",
+      "message": "Prüfe mit DEFINED, ob die Richtung vorhanden ist."
+    }
+  ],
+  "reflection": {
+    "question": "Was spricht für die Bedingung in der Struktur, was für die Bedingung in der Klasse?"
+  }
+}

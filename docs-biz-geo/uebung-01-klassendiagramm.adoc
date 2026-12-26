@@ -1,0 +1,31 @@
+= Übung 1: Klassendiagramm skizzieren
+:doctype: book
+
+Skizziere das grobe Klassendiagramm für das Modell der Ferienregion Ilistal in UML, auf Papier oder mit einem Werkzeug deiner Wahl.
+
+. Suche zuerst alle passenden Objektklassen.
+. Ergänze die Objektklassen mit den bereits bekannten Eigenschaften (Attributen).
+. Vervollständige das Diagramm mit den Beziehungen zwischen den Objektklassen.
+
+== Objektkatalog
+
+Bergbahn:: Transportiert Passagiere zwischen Tal- und Bergstation, z.B. die Standseilbahn Ilisdorf - Ilishorn. Es gibt auch Zahnrad-, Luftseil- und Gondelbahnen, Ski- und Sessellifte sowie den Schneebus. Jede Bergbahn besitzt einen Namen.
+Billettart:: Eine bestimmte Art eines Billetts, z.B. der Sportpass zu 195 Talern, sieben Tage auf allen Bahnen gültig, oder der «Dino-Pass» für den Ponylift zu 10 Talern, gültig am Ausstellungstag.
+Bahngesellschaft:: Betreibt Bergbahnen. Sie besitzt einen Namen und manchmal eine Kurzbezeichnung. Sie erhält einen Anteil an den Verkäufen der auf ihren Bahnen gültigen Billette und kann Tochter- oder Muttergesellschaft einer anderen sein.
+
+.Musterantwort anzeigen
+[%collapsible]
+====
+Klassen und Attribute:
+
+* Bergbahn: Name, Art
+* Billettart: Name, Preis, Gültigkeitsdauer
+* Bahngesellschaft: Name, Kurzbezeichnung
+
+Beziehungen:
+
+* Betrieb: eine Bahngesellschaft betreibt beliebig viele Bergbahnen.
+* Gültigkeit: eine Billettart ist auf mehreren Bergbahnen gültig.
+* Anteil: eine Bahngesellschaft erhält einen Anteil an den Verkäufen einer Billettart (Beziehung mit Attribut).
+* Konzern: eine Bahngesellschaft ist Mutter oder Tochter einer anderen.
+====

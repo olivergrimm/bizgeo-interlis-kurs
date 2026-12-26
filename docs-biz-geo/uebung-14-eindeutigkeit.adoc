@@ -1,0 +1,6 @@
+= Übung 14: Eindeutigkeit der Namen
+:doctype: book
+
+Ergänze für Bahngesellschaft die Bedingung, dass es pro Sprache höchstens einen Namen gibt.
+
+interlis-lab::labs/uebung-14-eindeutigkeit.json[storage-key=bizgeo-ue14-eindeutigkeit,title="Übung 14: Eindeutigkeit der Namen"]

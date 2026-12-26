@@ -1,0 +1,6 @@
+= Übung 13: Constraint zur Windrichtung
+:doctype: book
+
+Ergänze in Zustandsmeldung eine zwingende Bedingung: Ist die Windstärke grösser als 0, muss eine Windrichtung angegeben sein.
+
+interlis-lab::labs/uebung-13-windrichtung-constraint.json[storage-key=bizgeo-ue13-windrichtung-constraint,title="Übung 13: Constraint zur Windrichtung"]

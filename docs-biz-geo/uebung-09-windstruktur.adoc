@@ -1,0 +1,6 @@
+= Übung 9: Windinformation als Struktur
+:doctype: book
+
+Baue die Windinformation der Zustandsmeldung auf die Struktur Windangabe um (Attribut Wind).
+
+interlis-lab::labs/uebung-09-windstruktur.json[storage-key=bizgeo-ue09-windstruktur,title="Übung 9: Windinformation als Struktur"]

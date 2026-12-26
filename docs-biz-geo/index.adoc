@@ -1,0 +1,38 @@
+= BIZ-Geo INTERLIS (B5 Geomatik+IT)
+:doctype: book
+
+[.lead]
+Übungen zum INTERLIS-Kurs «Die Daten sind das Modellieren wert». Als Rahmenhandlung dient die Ferienregion Ilistal mit ihren Bergbahnen, Billetten und Pisten. Jede Lösung wird direkt im Browser mit dem INTERLIS-Compiler geprüft.
+
+== Übungen
+
+Die Nummerierung entspricht den Übungen in den Kursfolien.
+
+- xref:uebung-01-klassendiagramm.adoc[Übung 1: Klassendiagramm skizzieren]
+- xref:uebung-02-ahland-kommentieren.adoc[Übung 2: Ahland.ili kommentieren]
+- xref:uebung-03-kompilieren.adoc[Übung 3: Kommentiertes Modell kompilieren]
+- xref:uebung-04-korrigieren.adoc[Übung 4: IlisTour korrigieren]
+- xref:uebung-05-typen-nattour.adoc[Übung 5: Typen in NatTour.ili analysieren]
+- xref:uebung-06-vererbung-kommentieren.adoc[Übung 6: Vererbung der IhBBergbahn]
+- xref:uebung-07-einheiten.adoc[Übung 7: Einheiten]
+- xref:uebung-08-linientypen.adoc[Übung 8: Linientypen hinterfragen]
+- xref:uebung-09-windstruktur.adoc[Übung 9: Windinformation als Struktur]
+- xref:uebung-10-bag-of.adoc[Übung 10: Windangabe mit BAG OF]
+- xref:uebung-11-pistenerschliessung.adoc[Übung 11: Welche Bahn erschliesst welche Piste?]
+- xref:uebung-12-windstille-optionen.adoc[Übung 12: Windstille, zwei Modellierungsoptionen]
+- xref:uebung-13-windrichtung-constraint.adoc[Übung 13: Constraint zur Windrichtung]
+- xref:uebung-14-eindeutigkeit.adoc[Übung 14: Eindeutigkeit der Namen]
+- xref:uebung-15-oid-uuid.adoc[Übung 15: OID als UUID]
+
+== Zusatzübungen
+
+- xref:zusatz-klasse-und-attribute.adoc[Zusatzübung 1: Klassen und Attribute]
+- xref:zusatz-aufzaehlungen.adoc[Zusatzübung 2: Aufzählungen]
+- xref:zusatz-vererbung.adoc[Zusatzübung 3: Vererbung]
+- xref:zusatz-aufzaehlung-erweitern.adoc[Zusatzübung 4: Aufzählungen erweitern]
+- xref:zusatz-beziehungsstaerken.adoc[Zusatzübung 5: Assoziation, Aggregation, Komposition]
+- xref:zusatz-themen-und-abhaengigkeiten.adoc[Zusatzübung 6: Themen und themenübergreifende Beziehungen]
+
+== Hinweis zum Compiler
+
+Der Compiler im Browser kann die offiziellen Basismodelle (Units, GeometryCHLV95_V2 usw.) nicht laden. Einige Übungen beginnen deshalb mit stark vereinfachten Ersatzmodellen. Die Übung selbst beginnt nach der Zeile «Ab hier beginnt die Übung».

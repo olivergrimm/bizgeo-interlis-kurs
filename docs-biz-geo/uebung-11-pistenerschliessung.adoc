@@ -1,0 +1,6 @@
+= Übung 11: Welche Bahn erschliesst welche Piste?
+:doctype: book
+
+Ergänze im Thema Pisten die Beziehung Pistenerschliessung: Rolle Bahn (1 bis beliebig viele IhBBergbahn) und Rolle ErschlossenePiste (beliebig viele Pisten).
+
+interlis-lab::labs/uebung-11-pistenerschliessung.json[storage-key=bizgeo-ue11-pistenerschliessung,title="Übung 11: Welche Bahn erschliesst welche Piste?"]

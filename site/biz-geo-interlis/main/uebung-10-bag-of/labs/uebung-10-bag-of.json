@@ -1,0 +1,29 @@
+{
+  "id": "bizgeo-ue10-bag-of",
+  "title": "Übung 10: Windangabe mit BAG OF",
+  "type": "challenge",
+  "level": "intermediate",
+  "goal": "Du kannst Mengenattribute modellieren und den Unterschied zum Einzelwert erklären.",
+  "explanation": "BAG OF bildet eine ungeordnete, LIST OF eine geordnete Menge ab. Die Kardinalität steht in geschweiften Klammern.",
+  "task": "Ersetze das Attribut Wind durch Windwerte: eine Menge von 0 bis 6 Windangaben. Welche Unterschiede ergeben die beiden Varianten bezüglich der Information?",
+  "initialCode": "INTERLIS 2.4;\n\n!! ===== Ersatzmodelle: stark vereinfacht, bitte nicht ändern =====\n!! Der Compiler im Browser kann die offiziellen Basismodelle nicht laden.\n\nTYPE MODEL Units (en) AT \"http://www.interlis.ch/models\" VERSION \"2012-02-20\" =\n  UNIT\n    Minute [min] = 60 [INTERLIS.s];\n    Hour [h] = 60 [min];\n    Day [d] = 24 [h];\n    Kilometer [km] = 1000 [INTERLIS.m];\n    Velocity (ABSTRACT) = (INTERLIS.LENGTH/INTERLIS.TIME);\n    Kilometer_per_Hour [kmh] EXTENDS Velocity = (km/h);\n    Degree_Celsius [oC] = FUNCTION // oC+273.15 // [INTERLIS.K];\n    CountedObjects EXTENDS INTERLIS.DIMENSIONLESS;\n    Percent = 0.01 [CountedObjects];\n    SwissFrancs [CHF] EXTENDS INTERLIS.MONEY;\nEND Units.\n\n!! ===== Ab hier beginnt die Übung =====\n\nMODEL IlisTour (de) AT \"http://www.interlis.ch/models/ahland\" VERSION \"2026-01\" =\n  IMPORTS Units;\n\n  TOPIC IhBAktuell =\n    STRUCTURE Windangabe =\n      Windrichtung: (N, NE, E, SE, S, SW, W, NW) CIRCULAR;\n      Windgeschwindigkeit: MANDATORY 0 .. 200 [Units.kmh];\n    END Windangabe;\n\n    CLASS Zustandsmeldung =\n      Temperatur: MANDATORY -30 .. 50 [Units.oC];\n      Wind: Windangabe;\n      Erfasst: MANDATORY INTERLIS.XMLDateTime;\n    END Zustandsmeldung;\n  END IhBAktuell;\nEND IlisTour.\n",
+  "hints": [
+    {
+      "text": "Syntax: Name: BAG {min..max} OF Struktur;"
+    }
+  ],
+  "solution": "INTERLIS 2.4;\n\n!! ===== Ersatzmodelle: stark vereinfacht, bitte nicht ändern =====\n!! Der Compiler im Browser kann die offiziellen Basismodelle nicht laden.\n\nTYPE MODEL Units (en) AT \"http://www.interlis.ch/models\" VERSION \"2012-02-20\" =\n  UNIT\n    Minute [min] = 60 [INTERLIS.s];\n    Hour [h] = 60 [min];\n    Day [d] = 24 [h];\n    Kilometer [km] = 1000 [INTERLIS.m];\n    Velocity (ABSTRACT) = (INTERLIS.LENGTH/INTERLIS.TIME);\n    Kilometer_per_Hour [kmh] EXTENDS Velocity = (km/h);\n    Degree_Celsius [oC] = FUNCTION // oC+273.15 // [INTERLIS.K];\n    CountedObjects EXTENDS INTERLIS.DIMENSIONLESS;\n    Percent = 0.01 [CountedObjects];\n    SwissFrancs [CHF] EXTENDS INTERLIS.MONEY;\nEND Units.\n\n!! ===== Ab hier beginnt die Übung =====\n\nMODEL IlisTour (de) AT \"http://www.interlis.ch/models/ahland\" VERSION \"2026-01\" =\n  IMPORTS Units;\n\n  TOPIC IhBAktuell =\n    STRUCTURE Windangabe =\n      Windrichtung: (N, NE, E, SE, S, SW, W, NW) CIRCULAR;\n      Windgeschwindigkeit: MANDATORY 0 .. 200 [Units.kmh];\n    END Windangabe;\n\n    CLASS Zustandsmeldung =\n      Temperatur: MANDATORY -30 .. 50 [Units.oC];\n      !! Mehrere Messwerte je Meldung möglich, ohne Reihenfolge.\n      Windwerte: BAG {0..6} OF Windangabe;\n      Erfasst: MANDATORY INTERLIS.XMLDateTime;\n    END Zustandsmeldung;\n  END IhBAktuell;\nEND IlisTour.\n",
+  "checks": [
+    {
+      "type": "ili2c-compiles"
+    },
+    {
+      "type": "contains-text",
+      "text": "Windwerte: BAG {0..6} OF Windangabe;",
+      "message": "Es fehlt Windwerte: BAG {0..6} OF Windangabe;"
+    }
+  ],
+  "reflection": {
+    "question": "Was bedeutet eine leere Menge? Wann wäre LIST OF besser?"
+  }
+}

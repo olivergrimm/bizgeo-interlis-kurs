@@ -1,0 +1,6 @@
+= Zusatzübung 6: Themen und themenübergreifende Beziehungen
+:doctype: book
+
+Pisten und Bergbahnen liegen in verschiedenen Themen: Beziehungen über Themengrenzen.
+
+interlis-lab::labs/zusatz-themen-und-abhaengigkeiten.json[storage-key=bizgeo-10-themen-und-abhaengigkeiten,title="Zusatzübung 6: Themen und themenübergreifende Beziehungen"]

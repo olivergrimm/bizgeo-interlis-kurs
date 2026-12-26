@@ -1,0 +1,45 @@
+{
+  "id": "bizgeo-01-klasse-und-attribute",
+  "title": "Klassen und Attribute",
+  "type": "guided",
+  "level": "beginner",
+  "goal": "Du kannst aus einem Objektkatalog Objektklassen mit Attributen und Typen ableiten.",
+  "explanation": "Objektklassen werden mit Substantiven im Singular benannt. Jedes Attribut hat einen Typ, der festlegt, welche Werte erlaubt sind. Mit MANDATORY wird ein Attribut zwingend.",
+  "task": "Beschreibe Bahngesellschaft (Name: höchstens 100 Zeichen, Pflicht; Kurzbezeichnung: höchstens 10 Zeichen, optional) und Bergbahn (Name: höchstens 100 Zeichen, Pflicht).",
+  "initialCode": "INTERLIS 2.4;\n\nMODEL Ilistal (de) AT \"https://example.com\" VERSION \"2026-01-12\" =\n  TOPIC Bergbahnen =\n    CLASS Bahngesellschaft =\n      !! TODO: Name (Pflicht, TEXT*100)\n      !! TODO: Kurzbezeichnung (TEXT*10)\n    END Bahngesellschaft;\n\n    !! TODO: CLASS Bergbahn mit Name (Pflicht, TEXT*100)\n  END Bergbahnen;\nEND Ilistal.\n",
+  "hints": [
+    {
+      "text": "Ein Text mit höchstens 100 Zeichen heisst TEXT*100."
+    },
+    {
+      "text": "Eine Pflichtangabe schreibst du mit MANDATORY vor dem Typ: Name : MANDATORY TEXT*100;"
+    },
+    {
+      "text": "Die Kurzbezeichnung ist nur «manchmal» vorhanden, also ohne MANDATORY."
+    }
+  ],
+  "solution": "INTERLIS 2.4;\n\nMODEL Ilistal (de) AT \"https://example.com\" VERSION \"2026-01-12\" =\n  TOPIC Bergbahnen =\n    CLASS Bahngesellschaft =\n      Name : MANDATORY TEXT*100;\n      Kurzbezeichnung : TEXT*10;\n    END Bahngesellschaft;\n\n    CLASS Bergbahn =\n      Name : MANDATORY TEXT*100;\n    END Bergbahn;\n  END Bergbahnen;\nEND Ilistal.\n",
+  "checks": [
+    {
+      "type": "ili2c-compiles"
+    },
+    {
+      "type": "contains-text",
+      "text": "Name : MANDATORY TEXT*100;",
+      "message": "Der Name muss Pflicht sein und höchstens 100 Zeichen haben."
+    },
+    {
+      "type": "contains-text",
+      "text": "Kurzbezeichnung : TEXT*10;",
+      "message": "Die Kurzbezeichnung fehlt noch."
+    },
+    {
+      "type": "contains-text",
+      "text": "CLASS Bergbahn =",
+      "message": "Die Klasse Bergbahn fehlt noch."
+    }
+  ],
+  "reflection": {
+    "question": "Warum heissen Objektklassen im Singular, obwohl sie viele Objekte beschreiben?"
+  }
+}

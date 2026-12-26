@@ -1,0 +1,50 @@
+{
+  "id": "bizgeo-06-beziehungsstaerken",
+  "title": "Assoziation, Aggregation, Komposition",
+  "type": "challenge",
+  "level": "advanced",
+  "goal": "Du kannst Beziehungen mit der passenden Stärke und mit Rollennamen formulieren.",
+  "explanation": "Die Assoziation (--) verbindet Gleichberechtigte, die Aggregation (-<>) ordnet ein Ganzes den Teilen über, bei der Komposition (-<#>) sind die Teile ohne das Ganze sinnlos (Masten ohne Bahn). Rollennamen müssen auch dann stehen, wenn sie dem Klassennamen entsprechen. Bei einer Beziehung einer Klasse zu sich selbst braucht es zwei verschiedene Rollennamen.",
+  "task": "Ergänze drei Beziehungen: Betrieb (die Betreiberin ist eine Bahngesellschaft und der Bergbahn übergeordnet: Aggregation, genau 1 Betreiberin, beliebig viele Bahnen), Mastbestand (Komposition: ein Mast gehört genau zu 1 Bergbahn) und Konzern (Mutter 0..1 und Tochter 0..* der Bahngesellschaft).",
+  "initialCode": "INTERLIS 2.4;\n\nMODEL Ilistal (de) AT \"https://example.com\" VERSION \"2026-01-12\" =\n  TOPIC Bergbahnen =\n    CLASS Bahngesellschaft =\n      Name : MANDATORY TEXT*100;\n    END Bahngesellschaft;\n\n    CLASS Bergbahn =\n      Name : MANDATORY TEXT*100;\n    END Bergbahn;\n\n    CLASS Mast =\n      Nummer : 1 .. 999;\n    END Mast;\n\n    !! TODO: ASSOCIATION Betrieb (Aggregation)\n    !! TODO: ASSOCIATION Mastbestand (Komposition)\n    !! TODO: ASSOCIATION Konzern (Mutter / Tochter)\n  END Bergbahnen;\nEND Ilistal.\n",
+  "hints": [
+    {
+      "text": "Aggregation: Betreiberin -<> {1} Bahngesellschaft; und Bahn -- {0..*} Bergbahn;"
+    },
+    {
+      "text": "Komposition: Bahn -<#> {1} Bergbahn; und Mast -- {0..*} Mast;"
+    },
+    {
+      "text": "Reflexive Beziehung: Mutter -- {0..1} Bahngesellschaft; und Tochter -- {0..*} Bahngesellschaft;"
+    }
+  ],
+  "solution": "INTERLIS 2.4;\n\nMODEL Ilistal (de) AT \"https://example.com\" VERSION \"2026-01-12\" =\n  TOPIC Bergbahnen =\n    CLASS Bahngesellschaft =\n      Name : MANDATORY TEXT*100;\n    END Bahngesellschaft;\n\n    CLASS Bergbahn =\n      Name : MANDATORY TEXT*100;\n    END Bergbahn;\n\n    CLASS Mast =\n      Nummer : 1 .. 999;\n    END Mast;\n\n    ASSOCIATION Betrieb =\n      Betreiberin -<> {1} Bahngesellschaft;\n      Bahn -- {0..*} Bergbahn;\n    END Betrieb;\n\n    ASSOCIATION Mastbestand =\n      Bahn -<#> {1} Bergbahn;\n      Mast -- {0..*} Mast;\n    END Mastbestand;\n\n    ASSOCIATION Konzern =\n      Mutter -- {0..1} Bahngesellschaft;\n      Tochter -- {0..*} Bahngesellschaft;\n    END Konzern;\n  END Bergbahnen;\nEND Ilistal.\n",
+  "checks": [
+    {
+      "type": "ili2c-compiles"
+    },
+    {
+      "type": "contains-text",
+      "text": "Betreiberin -<> {1} Bahngesellschaft;",
+      "message": "Die Betreiberin ist noch keine Aggregation mit genau 1 Bahngesellschaft."
+    },
+    {
+      "type": "contains-text",
+      "text": "Bahn -<#> {1} Bergbahn;",
+      "message": "Die Komposition zwischen Bergbahn und Mast fehlt noch."
+    },
+    {
+      "type": "contains-text",
+      "text": "Mutter -- {0..1} Bahngesellschaft;",
+      "message": "Die Rolle Mutter fehlt noch."
+    },
+    {
+      "type": "contains-text",
+      "text": "Tochter -- {0..*} Bahngesellschaft;",
+      "message": "Die Rolle Tochter fehlt noch."
+    }
+  ],
+  "reflection": {
+    "question": "Was passiert beim Löschen einer Bahngesellschaft mit den Bergbahnen, was beim Löschen einer Bergbahn mit den Masten?"
+  }
+}

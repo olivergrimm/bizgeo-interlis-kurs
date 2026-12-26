@@ -1,0 +1,6 @@
+= Zusatzübung 4: Aufzählungen erweitern
+:doctype: book
+
+Der Ilistaler Verband erweitert die Bergbahnarten des nationalen Modells.
+
+interlis-lab::labs/zusatz-aufzaehlung-erweitern.json[storage-key=bizgeo-04-aufzaehlung-erweitern,title="Zusatzübung 4: Aufzählungen erweitern"]

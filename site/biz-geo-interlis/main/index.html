@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>learn.interlis.guru</title>
+    <link rel="stylesheet" href="../../site-assets/jetbrainsmono.css">
+    <link rel="stylesheet" href="../../site-assets/merriweather.css">
+    <link rel="stylesheet" href="../../site-assets/source-sans-3.css">
+    <link rel="stylesheet" href="../../site-assets/notoserif.css">
+    <link rel="stylesheet" href="../../site-assets/open-sans.css">
+    <link rel="stylesheet" href="../../site-assets/literata.css">
+    <link rel="stylesheet" href="../../site-assets/atkinson-hyperlegible-next.css">
+    <link rel="stylesheet" href="../../site-assets/ibm-plex-sans.css">
+    <link rel="stylesheet" href="../../site-assets/styles.css">
+    <link rel="stylesheet" href="../../site-assets/custom.css">
+    <link rel="stylesheet" href="../../site-assets/prism/prism.css">
+    <link rel="stylesheet" href="../../site-assets/prism-overrides.css">
+    <link rel="stylesheet" href="../../site-assets/prism/plugins/line-highlight/prism-line-highlight.min.css">
+    <link rel="stylesheet" href="../../site-assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
+    <link rel="stylesheet" href="../../site-assets/prism/plugins/toolbar/prism-toolbar.min.css">
+    <script src="../../site-assets/lunr.min.js" defer></script>
+    <script src="../../site-assets/search.js" defer></script>
+    <script src="../../site-assets/prism/prism.js" defer></script>
+    <script src="../../site-assets/prism-conum-bridge.js" defer></script>
+    <script src="../../site-assets/prism/components/prism-markup.min.js" defer></script>
+    <script src="../../site-assets/prism/components/prism-clike.min.js" defer></script>
+    <script src="../../site-assets/prism/components/prism-javascript.min.js" defer></script>
+    <script src="../../site-assets/prism/components/prism-css.min.js" defer></script>
+    <script src="../../site-assets/prism/components/prism-ini.min.js" defer></script>
+    <script src="../../site-assets/prism/components/prism-interlis.js" defer></script>
+    <script src="../../site-assets/prism/components/prism-java.min.js" defer></script>
+    <script src="../../site-assets/prism/components/prism-typescript.min.js" defer></script>
+    <script src="../../site-assets/prism/components/prism-json.min.js" defer></script>
+    <script src="../../site-assets/prism/components/prism-bash.min.js" defer></script>
+    <script src="../../site-assets/prism/components/prism-sql.min.js" defer></script>
+    <script src="../../site-assets/prism/components/prism-python.min.js" defer></script>
+    <script src="../../site-assets/prism/components/prism-yaml.min.js" defer></script>
+    <script src="../../site-assets/prism/components/prism-kotlin.min.js" defer></script>
+    <script src="../../site-assets/prism/components/prism-go.min.js" defer></script>
+    <script src="../../site-assets/prism/components/prism-c.min.js" defer></script>
+    <script src="../../site-assets/prism/components/prism-cpp.min.js" defer></script>
+    <script src="../../site-assets/prism/plugins/line-highlight/prism-line-highlight.min.js" defer></script>
+    <script src="../../site-assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+    <script src="../../site-assets/prism/plugins/toolbar/prism-toolbar.min.js" defer></script>
+    <script src="../../site-assets/prism/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js" defer></script>
+</head>
+<body data-search-language-mode="multilingual_safe" data-single-page-mode="false" data-initial-chapter-id="" data-current-component-id="biz-geo-interlis" data-current-version="main" data-site-root-href="../../" data-search-index-url="../../search-index.json">
+    <header class="site-header">
+        <div class="header-content">
+            <a href="../../" class="site-title">
+                <span class="site-title-text">learn.interlis.guru</span>
+            </a>
+                <nav class="doc-switcher">
+                    <label for="doc-switch">Documentation:</label>
+                    <select id="doc-switch" onchange="window.location.href=this.value">
+                        <option value="" disabled >Select documentation</option>
+                            <option value="../../biz-geo-interlis/main/"
+                                selected>
+                                BIZ-Geo INTERLIS (B5 Geomatik+IT)
+                            </option>
+                    </select>
+                </nav>
+                <nav class="version-switcher">
+                    <label for="version-switch">Version:</label>
+                    <select id="version-switch" onchange="window.location.href=this.value">
+                        <option disabled>Version</option>
+                            <option value="../../biz-geo-interlis/main/"
+                                selected>
+                                v1.0.0
+                            </option>
+                    </select>
+                </nav>
+            <form class="search-form" action="../../search/" method="get" role="search">
+                <!--<label for="search-input">Search:</label>-->
+                <input id="search-input" type="search" name="q" value="" placeholder="Search documentation">
+                <input id="search-scope-input" type="hidden" name="scope" value="global">
+                <input id="search-component-input" type="hidden" name="component" value="biz-geo-interlis">
+                <input id="search-version-input" type="hidden" name="version" value="main">
+                <label for="search-scope-active" class="search-scope-toggle">
+                    <input id="search-scope-active" type="checkbox">
+                    <span>Active doc</span>
+                </label>
+            </form>
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+
+    <ul class="nav-list">
+
+            <li class="nav-item">
+                    <a href="../../biz-geo-interlis/main/"
+                       class="nav-link active"
+                       >
+                        Überblick
+                    </a>
+            </li>
+
+            <li class="nav-item">
+                    <a href="../../biz-geo-interlis/main/uebung-01-klassendiagramm/"
+                       class="nav-link"
+                       >
+                        Übung 1 - Klassendiagramm skizzieren
+                    </a>
+            </li>
+
+            <li class="nav-item">
+                    <a href="../../biz-geo-interlis/main/uebung-02-ahland-kommentieren/"
+                       class="nav-link"
+                       >
+                        Übung 2 - Ahland.ili kommentieren
+                    </a>
+            </li>
+
+            <li class="nav-item">
+                    <a href="../../biz-geo-interlis/main/uebung-03-kompilieren/"
+                       class="nav-link"
+                       >
+                        Übung 3 - Kommentiertes Modell kompilieren
+                    </a>
+            </li>
+
+            <li class="nav-item">
+                    <a href="../../biz-geo-interlis/main/uebung-04-korrigieren/"
+                       class="nav-link"
+                       >
+                        Übung 4 - IlisTour korrigieren
+                    </a>
+            </li>
+
+            <li class="nav-item">
+                    <a href="../../biz-geo-interlis/main/uebung-05-typen-nattour/"
+                       class="nav-link"
+                       >
+                        Übung 5 - Typen in NatTour.ili analysieren
+                    </a>
+            </li>
+
+            <li class="nav-item">
+                    <a href="../../biz-geo-interlis/main/uebung-06-vererbung-kommentieren/"
+                       class="nav-link"
+                       >
+                        Übung 6 - Vererbung der IhBBergbahn
+                    </a>
+            </li>
+
+            <li class="nav-item">
+                    <a href="../../biz-geo-interlis/main/uebung-07-einheiten/"
+                       class="nav-link"
+                       >
+                        Übung 7 - Einheiten
+                    </a>
+            </li>
+
+            <li class="nav-item">
+                    <a href="../../biz-geo-interlis/main/uebung-08-linientypen/"
+                       class="nav-link"
+                       >
+                        Übung 8 - Linientypen hinterfragen
+                    </a>
+            </li>
+
+            <li class="nav-item">
+                    <a href="../../biz-geo-interlis/main/uebung-09-windstruktur/"
+                       class="nav-link"
+                       >
+                        Übung 9 - Windinformation als Struktur
+                    </a>
+            </li>
+
+            <li class="nav-item">
+                    <a href="../../biz-geo-interlis/main/uebung-10-bag-of/"
+                       class="nav-link"
+                       >
+                        Übung 10 - Windangabe mit BAG OF
+                    </a>
+            </li>
+
+            <li class="nav-item">
+                    <a href="../../biz-geo-interlis/main/uebung-11-pistenerschliessung/"
+                       class="nav-link"
+                       >
+                        Übung 11 - Welche Bahn erschliesst welche Piste?
+                    </a>
+            </li>
+
+            <li class="nav-item">
+                    <a href="../../biz-geo-interlis/main/uebung-12-windstille-optionen/"
+                       class="nav-link"
+                       >
+                        Übung 12 - Windstille, zwei Modellierungsoptionen
+                    </a>
+            </li>
+
+            <li class="nav-item">
+                    <a href="../../biz-geo-interlis/main/uebung-13-windrichtung-constraint/"
+                       class="nav-link"
+                       >
+                        Übung 13 - Constraint zur Windrichtung
+                    </a>
+            </li>
+
+            <li class="nav-item">
+                    <a href="../../biz-geo-interlis/main/uebung-14-eindeutigkeit/"
+                       class="nav-link"
+                       >
+                        Übung 14 - Eindeutigkeit der Namen
+                    </a>
+            </li>
+
+            <li class="nav-item">
+                    <a href="../../biz-geo-interlis/main/uebung-15-oid-uuid/"
+                       class="nav-link"
+                       >
+                        Übung 15 - OID als UUID
+                    </a>
+            </li>
+
+            <li class="nav-item">
+                    <a href="../../biz-geo-interlis/main/zusatz-klasse-und-attribute/"
+                       class="nav-link"
+                       >
+                        Zusatzübung 1 - Klassen und Attribute
+                    </a>
+            </li>
+
+            <li class="nav-item">
+                    <a href="../../biz-geo-interlis/main/zusatz-aufzaehlungen/"
+                       class="nav-link"
+                       >
+                        Zusatzübung 2 - Aufzählungen
+                    </a>
+            </li>
+
+            <li class="nav-item">
+                    <a href="../../biz-geo-interlis/main/zusatz-vererbung/"
+                       class="nav-link"
+                       >
+                        Zusatzübung 3 - Vererbung
+                    </a>
+            </li>
+
+            <li class="nav-item">
+                    <a href="../../biz-geo-interlis/main/zusatz-aufzaehlung-erweitern/"
+                       class="nav-link"
+                       >
+                        Zusatzübung 4 - Aufzählungen erweitern
+                    </a>
+            </li>
+
+            <li class="nav-item">
+                    <a href="../../biz-geo-interlis/main/zusatz-beziehungsstaerken/"
+                       class="nav-link"
+                       >
+                        Zusatzübung 5 - Assoziation, Aggregation, Komposition
+                    </a>
+            </li>
+
+            <li class="nav-item">
+                    <a href="../../biz-geo-interlis/main/zusatz-themen-und-abhaengigkeiten/"
+                       class="nav-link"
+                       >
+                        Zusatzübung 6 - Themen und themenübergreifende Beziehungen
+                    </a>
+            </li>
+    </ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <nav class="breadcrumbs" data-chapter-breadcrumb="disabled">
+                        
+                            <a href="../../biz-geo-interlis/main/">Überblick</a>
+                        <span class="separator">/</span>
+                            <span class="current">BIZ-Geo INTERLIS (B5 Geomatik+IT)</span>
+            </nav>
+
+    <article class="doc-page">
+        <h1>BIZ-Geo INTERLIS (B5 Geomatik+IT)</h1>
+        <div class="doc-content">
+            <div id="preamble">
+ <div class="sectionbody">
+  <div class="paragraph lead">
+   <p>Übungen zum INTERLIS-Kurs «Die Daten sind das Modellieren wert». Als Rahmenhandlung dient die Ferienregion Ilistal mit ihren Bergbahnen, Billetten und Pisten. Jede Lösung wird direkt im Browser mit dem INTERLIS-Compiler geprüft.</p>
+  </div>
+ </div>
+</div>
+<div class="sect1">
+ <h2 id="_übungen"><a class="anchor" href="#_übungen"></a>1. Übungen</h2>
+ <div class="sectionbody">
+  <div class="paragraph">
+   <p>Die Nummerierung entspricht den Übungen in den Kursfolien.</p>
+  </div>
+  <div class="ulist">
+   <ul>
+    <li>
+     <p><a href="uebung-01-klassendiagramm/">Übung 1: Klassendiagramm skizzieren</a></p>
+    </li>
+    <li>
+     <p><a href="uebung-02-ahland-kommentieren/">Übung 2: Ahland.ili kommentieren</a></p>
+    </li>
+    <li>
+     <p><a href="uebung-03-kompilieren/">Übung 3: Kommentiertes Modell kompilieren</a></p>
+    </li>
+    <li>
+     <p><a href="uebung-04-korrigieren/">Übung 4: IlisTour korrigieren</a></p>
+    </li>
+    <li>
+     <p><a href="uebung-05-typen-nattour/">Übung 5: Typen in NatTour.ili analysieren</a></p>
+    </li>
+    <li>
+     <p><a href="uebung-06-vererbung-kommentieren/">Übung 6: Vererbung der IhBBergbahn</a></p>
+    </li>
+    <li>
+     <p><a href="uebung-07-einheiten/">Übung 7: Einheiten</a></p>
+    </li>
+    <li>
+     <p><a href="uebung-08-linientypen/">Übung 8: Linientypen hinterfragen</a></p>
+    </li>
+    <li>
+     <p><a href="uebung-09-windstruktur/">Übung 9: Windinformation als Struktur</a></p>
+    </li>
+    <li>
+     <p><a href="uebung-10-bag-of/">Übung 10: Windangabe mit BAG OF</a></p>
+    </li>
+    <li>
+     <p><a href="uebung-11-pistenerschliessung/">Übung 11: Welche Bahn erschliesst welche Piste?</a></p>
+    </li>
+    <li>
+     <p><a href="uebung-12-windstille-optionen/">Übung 12: Windstille, zwei Modellierungsoptionen</a></p>
+    </li>
+    <li>
+     <p><a href="uebung-13-windrichtung-constraint/">Übung 13: Constraint zur Windrichtung</a></p>
+    </li>
+    <li>
+     <p><a href="uebung-14-eindeutigkeit/">Übung 14: Eindeutigkeit der Namen</a></p>
+    </li>
+    <li>
+     <p><a href="uebung-15-oid-uuid/">Übung 15: OID als UUID</a></p>
+    </li>
+   </ul>
+  </div>
+ </div>
+</div>
+<div class="sect1">
+ <h2 id="_zusatzübungen"><a class="anchor" href="#_zusatzübungen"></a>2. Zusatzübungen</h2>
+ <div class="sectionbody">
+  <div class="ulist">
+   <ul>
+    <li>
+     <p><a href="zusatz-klasse-und-attribute/">Zusatzübung 1: Klassen und Attribute</a></p>
+    </li>
+    <li>
+     <p><a href="zusatz-aufzaehlungen/">Zusatzübung 2: Aufzählungen</a></p>
+    </li>
+    <li>
+     <p><a href="zusatz-vererbung/">Zusatzübung 3: Vererbung</a></p>
+    </li>
+    <li>
+     <p><a href="zusatz-aufzaehlung-erweitern/">Zusatzübung 4: Aufzählungen erweitern</a></p>
+    </li>
+    <li>
+     <p><a href="zusatz-beziehungsstaerken/">Zusatzübung 5: Assoziation, Aggregation, Komposition</a></p>
+    </li>
+    <li>
+     <p><a href="zusatz-themen-und-abhaengigkeiten/">Zusatzübung 6: Themen und themenübergreifende Beziehungen</a></p>
+    </li>
+   </ul>
+  </div>
+ </div>
+</div>
+<div class="sect1">
+ <h2 id="_hinweis_zum_compiler"><a class="anchor" href="#_hinweis_zum_compiler"></a>3. Hinweis zum Compiler</h2>
+ <div class="sectionbody">
+  <div class="paragraph">
+   <p>Der Compiler im Browser kann die offiziellen Basismodelle (Units, GeometryCHLV95_V2 usw.) nicht laden. Einige Übungen beginnen deshalb mit stark vereinfachten Ersatzmodellen. Die Übung selbst beginnt nach der Zeile «Ab hier beginnt die Übung».</p>
+  </div>
+ </div>
+</div>
+        </div>
+    </article>
+
+            <nav class="prev-next">
+                    <a href="../../biz-geo-interlis/main/uebung-01-klassendiagramm/" class="next">Übung 1: Klassendiagramm skizzieren</a>
+            </nav>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>Generated by <a href="https://github.com/stefan/thoth">Thoth Biblios</a></p>
+    </footer>
+</body>
+</html>

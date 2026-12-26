@@ -1,0 +1,45 @@
+items:
+  - title: Überblick
+    page: index.adoc
+  - title: "Übung 1 - Klassendiagramm skizzieren"
+    page: uebung-01-klassendiagramm.adoc
+  - title: "Übung 2 - Ahland.ili kommentieren"
+    page: uebung-02-ahland-kommentieren.adoc
+  - title: "Übung 3 - Kommentiertes Modell kompilieren"
+    page: uebung-03-kompilieren.adoc
+  - title: "Übung 4 - IlisTour korrigieren"
+    page: uebung-04-korrigieren.adoc
+  - title: "Übung 5 - Typen in NatTour.ili analysieren"
+    page: uebung-05-typen-nattour.adoc
+  - title: "Übung 6 - Vererbung der IhBBergbahn"
+    page: uebung-06-vererbung-kommentieren.adoc
+  - title: "Übung 7 - Einheiten"
+    page: uebung-07-einheiten.adoc
+  - title: "Übung 8 - Linientypen hinterfragen"
+    page: uebung-08-linientypen.adoc
+  - title: "Übung 9 - Windinformation als Struktur"
+    page: uebung-09-windstruktur.adoc
+  - title: "Übung 10 - Windangabe mit BAG OF"
+    page: uebung-10-bag-of.adoc
+  - title: "Übung 11 - Welche Bahn erschliesst welche Piste?"
+    page: uebung-11-pistenerschliessung.adoc
+  - title: "Übung 12 - Windstille, zwei Modellierungsoptionen"
+    page: uebung-12-windstille-optionen.adoc
+  - title: "Übung 13 - Constraint zur Windrichtung"
+    page: uebung-13-windrichtung-constraint.adoc
+  - title: "Übung 14 - Eindeutigkeit der Namen"
+    page: uebung-14-eindeutigkeit.adoc
+  - title: "Übung 15 - OID als UUID"
+    page: uebung-15-oid-uuid.adoc
+  - title: "Zusatzübung 1 - Klassen und Attribute"
+    page: zusatz-klasse-und-attribute.adoc
+  - title: "Zusatzübung 2 - Aufzählungen"
+    page: zusatz-aufzaehlungen.adoc
+  - title: "Zusatzübung 3 - Vererbung"
+    page: zusatz-vererbung.adoc
+  - title: "Zusatzübung 4 - Aufzählungen erweitern"
+    page: zusatz-aufzaehlung-erweitern.adoc
+  - title: "Zusatzübung 5 - Assoziation, Aggregation, Komposition"
+    page: zusatz-beziehungsstaerken.adoc
+  - title: "Zusatzübung 6 - Themen und themenübergreifende Beziehungen"
+    page: zusatz-themen-und-abhaengigkeiten.adoc

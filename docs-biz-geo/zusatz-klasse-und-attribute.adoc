@@ -1,0 +1,6 @@
+= Zusatzübung 1: Klassen und Attribute
+:doctype: book
+
+Aus dem Objektkatalog der Ferienregion Ilistal werden Objektklassen mit Attributen.
+
+interlis-lab::labs/zusatz-klasse-und-attribute.json[storage-key=bizgeo-01-klasse-und-attribute,title="Zusatzübung 1: Klassen und Attribute"]

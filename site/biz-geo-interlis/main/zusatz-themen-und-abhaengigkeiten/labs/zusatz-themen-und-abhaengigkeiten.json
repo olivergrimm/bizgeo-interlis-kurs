@@ -1,0 +1,45 @@
+{
+  "id": "bizgeo-10-themen-und-abhaengigkeiten",
+  "title": "Themen und themenübergreifende Beziehungen",
+  "type": "challenge",
+  "level": "advanced",
+  "goal": "Du kannst Themen als abhängig deklarieren und eine Beziehung über Themengrenzen mit EXTERNAL kennzeichnen.",
+  "explanation": "Themen (TOPIC) gliedern das Modell nach Zuständigkeit und Nachführungsrhythmus. Beziehungen über Themengrenzen sind heikel: Sie sind nur erlaubt, wenn das Thema mit DEPENDS ON von dem anderen abhängt, und die Rolle auf das fremde Thema wird mit EXTERNAL gekennzeichnet. Gegenseitige Abhängigkeiten sind verboten.",
+  "task": "Das Thema Pisten hängt von Bergbahnen ab. Ergänze DEPENDS ON und die Beziehung Pistenerschliessung: Zu einer Piste gehört mindestens eine Bergbahn (externe Rolle Bahnen), zu einer Bergbahn gehören beliebig viele Pisten (ErschlossenePiste).",
+  "initialCode": "INTERLIS 2.4;\n\nMODEL Ilistal (de) AT \"https://example.com\" VERSION \"2026-01-12\" =\n  TOPIC Bergbahnen =\n    CLASS Bergbahn =\n      Name : MANDATORY TEXT*100;\n    END Bergbahn;\n  END Bergbahnen;\n\n  TOPIC Pisten =\n    !! TODO: DEPENDS ON Ilistal.Bergbahnen;\n\n    CLASS Piste =\n      Schwierigkeitsgrad : MANDATORY (blau, rot, schwarz: FINAL) ORDERED;\n    END Piste;\n\n    !! TODO: ASSOCIATION Pistenerschliessung\n  END Pisten;\nEND Ilistal.\n",
+  "hints": [
+    {
+      "text": "Die Abhängigkeit steht vor den Klassen im Topic: DEPENDS ON Ilistal.Bergbahnen;"
+    },
+    {
+      "text": "Die externe Rolle: Bahnen (EXTERNAL) -- {1..*} Ilistal.Bergbahnen.Bergbahn;"
+    },
+    {
+      "text": "Die andere Rolle: ErschlossenePiste -- {0..*} Piste;"
+    }
+  ],
+  "solution": "INTERLIS 2.4;\n\nMODEL Ilistal (de) AT \"https://example.com\" VERSION \"2026-01-12\" =\n  TOPIC Bergbahnen =\n    CLASS Bergbahn =\n      Name : MANDATORY TEXT*100;\n    END Bergbahn;\n  END Bergbahnen;\n\n  TOPIC Pisten =\n    DEPENDS ON Ilistal.Bergbahnen;\n\n    CLASS Piste =\n      Schwierigkeitsgrad : MANDATORY (blau, rot, schwarz: FINAL) ORDERED;\n    END Piste;\n\n    ASSOCIATION Pistenerschliessung =\n      Bahnen (EXTERNAL) -- {1..*} Ilistal.Bergbahnen.Bergbahn;\n      ErschlossenePiste -- {0..*} Piste;\n    END Pistenerschliessung;\n  END Pisten;\nEND Ilistal.\n",
+  "checks": [
+    {
+      "type": "ili2c-compiles"
+    },
+    {
+      "type": "contains-text",
+      "text": "DEPENDS ON Ilistal.Bergbahnen;",
+      "message": "Das Thema Pisten ist noch nicht von Bergbahnen abhängig."
+    },
+    {
+      "type": "contains-text",
+      "text": "Bahnen (EXTERNAL) -- {1..*} Ilistal.Bergbahnen.Bergbahn;",
+      "message": "Die externe Rolle Bahnen fehlt noch."
+    },
+    {
+      "type": "contains-text",
+      "text": "ErschlossenePiste -- {0..*} Piste;",
+      "message": "Die Rolle ErschlossenePiste fehlt noch."
+    }
+  ],
+  "reflection": {
+    "question": "Warum dürfen sich zwei Themen nicht gegenseitig mit DEPENDS ON voneinander abhängig machen?"
+  }
+}

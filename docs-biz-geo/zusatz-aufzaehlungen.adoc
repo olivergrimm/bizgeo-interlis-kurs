@@ -1,0 +1,6 @@
+= Zusatzübung 2: Aufzählungen
+:doctype: book
+
+Bergbahnarten, Pistenfarben und Windrichtungen: Aufzählungen mit `FINAL`, `ORDERED` und `CIRCULAR`.
+
+interlis-lab::labs/zusatz-aufzaehlungen.json[storage-key=bizgeo-02-aufzaehlungen,title="Zusatzübung 2: Aufzählungen"]

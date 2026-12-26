@@ -1,0 +1,55 @@
+{
+  "id": "bizgeo-03-vererbung",
+  "title": "Vererbung",
+  "type": "guided",
+  "level": "intermediate",
+  "goal": "Du kannst mit ABSTRACT, EXTENDS und EXTENDED Gemeinsamkeiten in einer Oberklasse bündeln und Typen verfeinern.",
+  "explanation": "Unterklassen erben alle Attribute der Oberklasse und fügen eigene hinzu. Es gibt keine Bahn «an und für sich», nur Bergbahnen oder Tramlinien: Darum ist Bahn abstrakt. Mit (EXTENDED) darf ein geerbtes Attribut nur eingeschränkt werden.",
+  "task": "Mache Bahn abstrakt. Bergbahn und Tramlinie erben von Bahn. Die Bergbahn hat zusätzlich Fahrzeit (1 bis 90). Bei der Tramlinie reichen für den Namen 5 Zeichen (EXTENDED).",
+  "initialCode": "INTERLIS 2.4;\n\nMODEL Ilistal (de) AT \"https://example.com\" VERSION \"2026-01-12\" =\n  TOPIC Bergbahnen =\n    CLASS Bahn =  !! TODO: abstrakt machen\n      Name : TEXT*100;\n    END Bahn;\n\n    !! TODO: CLASS Bergbahn erbt von Bahn, Fahrzeit : 1 .. 90\n\n    !! TODO: CLASS Tramlinie erbt von Bahn, Name (EXTENDED) : TEXT*5\n  END Bergbahnen;\nEND Ilistal.\n",
+  "hints": [
+    {
+      "text": "Abstrakt: CLASS Bahn (ABSTRACT) ="
+    },
+    {
+      "text": "Vererbung: CLASS Bergbahn EXTENDS Bahn ="
+    },
+    {
+      "text": "Verfeinern: Name (EXTENDED) : TEXT*5; (der neue Typ muss in den alten passen)"
+    }
+  ],
+  "solution": "INTERLIS 2.4;\n\nMODEL Ilistal (de) AT \"https://example.com\" VERSION \"2026-01-12\" =\n  TOPIC Bergbahnen =\n    CLASS Bahn (ABSTRACT) =\n      Name : TEXT*100;\n    END Bahn;\n\n    CLASS Bergbahn EXTENDS Bahn =\n      Fahrzeit : 1 .. 90;\n    END Bergbahn;\n\n    CLASS Tramlinie EXTENDS Bahn =\n      Name (EXTENDED) : TEXT*5;\n    END Tramlinie;\n  END Bergbahnen;\nEND Ilistal.\n",
+  "checks": [
+    {
+      "type": "ili2c-compiles"
+    },
+    {
+      "type": "contains-text",
+      "text": "CLASS Bahn (ABSTRACT) =",
+      "message": "Bahn ist noch nicht abstrakt."
+    },
+    {
+      "type": "contains-text",
+      "text": "CLASS Bergbahn EXTENDS Bahn =",
+      "message": "Bergbahn erbt noch nicht von Bahn."
+    },
+    {
+      "type": "contains-text",
+      "text": "Fahrzeit : 1 .. 90;",
+      "message": "Das Attribut Fahrzeit fehlt noch."
+    },
+    {
+      "type": "contains-text",
+      "text": "CLASS Tramlinie EXTENDS Bahn =",
+      "message": "Tramlinie erbt noch nicht von Bahn."
+    },
+    {
+      "type": "contains-text",
+      "text": "Name (EXTENDED) : TEXT*5;",
+      "message": "Der Name der Tramlinie ist noch nicht auf 5 Zeichen verfeinert."
+    }
+  ],
+  "reflection": {
+    "question": "Was passiert, wenn die Tramlinie den Namen auf TEXT*200 «verfeinern» will? Warum lässt der Compiler das nicht zu?"
+  }
+}

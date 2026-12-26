@@ -1,0 +1,33 @@
+= Übung 12: Windstille, zwei Modellierungsoptionen
+:doctype: book
+
+Überlege dir Vor- und Nachteile der beiden Modellierungsoptionen, um das Problem der Windstille in den Griff zu bekommen.
+
+Option 1:: Konsistenzbedingung: Die «Definiertheit» der Windrichtung ist gleich (`==`) der «Positivheit» der Windgeschwindigkeit.
++
+[source]
+----
+MANDATORY CONSTRAINT
+  DEFINED(Windrichtung) == (Windgeschwindigkeit > 0);
+----
+
+Option 2:: Die Windangabe ist eine optionale Struktur. Bei Windstille fehlt das Strukturelement. Windet es, sind Windrichtung und Windgeschwindigkeit zwingend.
++
+[source]
+----
+Wind: Windangabe;   !! in der Struktur sind beide Attribute MANDATORY
+----
+
+.Musterantwort anzeigen
+[%collapsible]
+====
+Konsistenzbedingung:
+
+* Vorteil: Die Geschwindigkeit 0 wird ausdrücklich erfasst. «Windstill» und «nicht gemessen» lassen sich unterscheiden.
+* Nachteil: Die Regel steckt in einer Formel, die Erfassung und Prüfung unterstützen müssen.
+
+Optionale Struktur:
+
+* Vorteil: Die Regel ergibt sich aus der Struktur, es braucht keinen Constraint.
+* Nachteil: Eine fehlende Windangabe ist mehrdeutig: Windstille oder keine Messung.
+====

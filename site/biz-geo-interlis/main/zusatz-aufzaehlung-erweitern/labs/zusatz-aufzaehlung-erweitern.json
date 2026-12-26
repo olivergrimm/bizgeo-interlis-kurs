@@ -1,0 +1,45 @@
+{
+  "id": "bizgeo-04-aufzaehlung-erweitern",
+  "title": "Aufzählungen erweitern",
+  "type": "challenge",
+  "level": "advanced",
+  "goal": "Du kannst eine geerbte Aufzählung um Werte ergänzen und einzelne Werte in Unterwerte aufteilen.",
+  "explanation": "In einer Erweiterung darf die Aufzählung eines geerbten Attributs ergänzt werden (neue Werte) oder verfeinert werden (Unteraufzählung). Das funktioniert nur, wenn die Basis nicht FINAL und nicht CIRCULAR ist.",
+  "task": "Die IhBBergbahn erbt von Bergbahn. Erweitere Art um den Wert Schneebus und unterteile Zahnradbahn in Riggenbach, Abt und vonRoll.",
+  "initialCode": "INTERLIS 2.4;\n\nMODEL Ilistal (de) AT \"https://example.com\" VERSION \"2026-01-12\" =\n  TOPIC Bergbahnen =\n    CLASS Bergbahn =\n      Art : (Zahnradbahn, Standseilbahn, Luftseilbahn, Skilift, Sessellift, Gondelbahn);\n    END Bergbahn;\n\n    CLASS IhBBergbahn EXTENDS Bergbahn =\n      !! TODO: Art (EXTENDED) um Schneebus ergänzen und Zahnradbahn unterteilen\n    END IhBBergbahn;\n  END Bergbahnen;\nEND Ilistal.\n",
+  "hints": [
+    {
+      "text": "Das Attribut wird mit (EXTENDED) noch einmal aufgeführt: Art (EXTENDED) : (...);"
+    },
+    {
+      "text": "Neue Werte stehen direkt in der Klammer: (Schneebus)"
+    },
+    {
+      "text": "Eine Unteraufzählung steht in Klammern hinter dem Wert: Zahnradbahn (Riggenbach, Abt, vonRoll)"
+    }
+  ],
+  "solution": "INTERLIS 2.4;\n\nMODEL Ilistal (de) AT \"https://example.com\" VERSION \"2026-01-12\" =\n  TOPIC Bergbahnen =\n    CLASS Bergbahn =\n      Art : (Zahnradbahn, Standseilbahn, Luftseilbahn, Skilift, Sessellift, Gondelbahn);\n    END Bergbahn;\n\n    CLASS IhBBergbahn EXTENDS Bergbahn =\n      Art (EXTENDED) : (Schneebus, Zahnradbahn (Riggenbach, Abt, vonRoll));\n    END IhBBergbahn;\n  END Bergbahnen;\nEND Ilistal.\n",
+  "checks": [
+    {
+      "type": "ili2c-compiles"
+    },
+    {
+      "type": "contains-text",
+      "text": "Art (EXTENDED)",
+      "message": "Das Attribut Art muss mit (EXTENDED) verfeinert werden."
+    },
+    {
+      "type": "contains-text",
+      "text": "Schneebus",
+      "message": "Der Wert Schneebus fehlt noch."
+    },
+    {
+      "type": "contains-text",
+      "text": "Zahnradbahn (Riggenbach, Abt, vonRoll)",
+      "message": "Die Unteraufzählung für Zahnradbahn fehlt noch."
+    }
+  ],
+  "reflection": {
+    "question": "Welche Werte kann Art bei einer IhBBergbahn jetzt annehmen, welche bei einer normalen Bergbahn?"
+  }
+}

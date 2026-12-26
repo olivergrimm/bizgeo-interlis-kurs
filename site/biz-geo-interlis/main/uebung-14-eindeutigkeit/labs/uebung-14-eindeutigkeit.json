@@ -1,0 +1,32 @@
+{
+  "id": "bizgeo-ue14-eindeutigkeit",
+  "title": "Übung 14: Eindeutigkeit der Namen",
+  "type": "challenge",
+  "level": "advanced",
+  "goal": "Du kannst lokale Eindeutigkeit in Mengenattributen formulieren.",
+  "explanation": "UNIQUE gilt über alle Objekte, UNIQUE (LOCAL) nur innerhalb der Strukturelemente eines Objekts.",
+  "task": "Ergänze für Bahngesellschaft die Bedingung, dass es pro Sprache höchstens einen Namen gibt. Drängen sich in NatTour oder IlisTour weitere Eindeutigkeitsbedingungen auf?",
+  "initialCode": "INTERLIS 2.4;\n\nMODEL NatTour (de) AT \"http://www.interlis.ch/models/ahland\" VERSION \"2026-01\" =\n  STRUCTURE Bezeichnung =\n    Name: TEXT;\n    Sprache: TEXT*2;\n  END Bezeichnung;\n\n  TOPIC Bergbahnen =\n    STRUCTURE Bahnbezeichnung EXTENDS Bezeichnung =\n      Name (EXTENDED): TEXT*100;\n      Kurzbezeichnung: TEXT*10;\n    END Bahnbezeichnung;\n\n    CLASS Bahngesellschaft =\n      Namen: BAG {1..*} OF Bahnbezeichnung;\n    END Bahngesellschaft;\n  END Bergbahnen;\nEND NatTour.\n",
+  "hints": [
+    {
+      "text": "Die Bedingung steht nach den Attributen in der Klasse."
+    },
+    {
+      "text": "UNIQUE (LOCAL) Attribut: Teilattribut;"
+    }
+  ],
+  "solution": "INTERLIS 2.4;\n\nMODEL NatTour (de) AT \"http://www.interlis.ch/models/ahland\" VERSION \"2026-01\" =\n  STRUCTURE Bezeichnung =\n    Name: TEXT;\n    Sprache: TEXT*2;\n  END Bezeichnung;\n\n  TOPIC Bergbahnen =\n    STRUCTURE Bahnbezeichnung EXTENDS Bezeichnung =\n      Name (EXTENDED): TEXT*100;\n      Kurzbezeichnung: TEXT*10;\n    END Bahnbezeichnung;\n\n    CLASS Bahngesellschaft =\n      Namen: BAG {1..*} OF Bahnbezeichnung;\n      UNIQUE (LOCAL) Namen: Sprache;\n    END Bahngesellschaft;\n  END Bergbahnen;\nEND NatTour.\n",
+  "checks": [
+    {
+      "type": "ili2c-compiles"
+    },
+    {
+      "type": "contains-text",
+      "text": "UNIQUE (LOCAL) Namen: Sprache;",
+      "message": "Es fehlt UNIQUE (LOCAL) Namen: Sprache;"
+    }
+  ],
+  "reflection": {
+    "question": "Welche weiteren Klassen brauchen eine Eindeutigkeitsbedingung, z.B. Bergbahn, Billettart oder Verkaufsstelle?"
+  }
+}

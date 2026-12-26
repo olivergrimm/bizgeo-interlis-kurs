@@ -1,0 +1,6 @@
+= Übung 3: Kommentiertes Modell kompilieren
+:doctype: book
+
+Übernimm mit «Vorherige Übung übernehmen» dein kommentiertes Modell aus Übung 2 und prüfe, ob es syntaktisch immer noch korrekt ist.
+
+interlis-lab::labs/uebung-03-kompilieren.json[storage-key=bizgeo-ue03-kompilieren,title="Übung 3: Kommentiertes Modell kompilieren"]

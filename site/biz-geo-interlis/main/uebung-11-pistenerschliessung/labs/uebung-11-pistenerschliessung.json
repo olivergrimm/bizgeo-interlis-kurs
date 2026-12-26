@@ -1,0 +1,42 @@
+{
+  "id": "bizgeo-ue11-pistenerschliessung",
+  "title": "Übung 11: Welche Bahn erschliesst welche Piste?",
+  "type": "challenge",
+  "level": "advanced",
+  "goal": "Du kannst eine Beziehung über Themen- und Modellgrenzen modellieren.",
+  "explanation": "Eine Beziehung in ein anderes Thema braucht DEPENDS ON und die Kennzeichnung (EXTERNAL) bei der fremden Rolle.",
+  "task": "Ergänze im Thema Pisten die Beziehung Pistenerschliessung: Rolle Bahn (1 bis beliebig viele IhBBergbahn) und Rolle ErschlossenePiste (beliebig viele Pisten). Als Spick dient die Beziehung in IhBAktuell.",
+  "initialCode": "INTERLIS 2.4;\n\nMODEL IlisTour (de) AT \"http://www.interlis.ch/models/ahland\" VERSION \"2026-01\" =\n  TOPIC IhBBergbahnen =\n    CLASS IhBBergbahn =\n      Name: MANDATORY TEXT*100;\n    END IhBBergbahn;\n  END IhBBergbahnen;\n\n  TOPIC IhBAktuell =\n    DEPENDS ON IlisTour.IhBBergbahnen;\n\n    CLASS Zustandsmeldung =\n      Erfasst: MANDATORY INTERLIS.XMLDateTime;\n    END Zustandsmeldung;\n\n    ASSOCIATION =\n      Bahn (EXTERNAL) -<#> {1} IlisTour.IhBBergbahnen.IhBBergbahn;\n      Zustandsmeldung -- {*} Zustandsmeldung;\n    END;\n  END IhBAktuell;\n\n  TOPIC Pisten =\n    CLASS Piste =\n      Schwierigkeitsgrad: (blau, rot, schwarz: FINAL) ORDERED;\n    END Piste;\n\n    !! TODO: Beziehung zur Bergbahn\n  END Pisten;\nEND IlisTour.\n",
+  "hints": [
+    {
+      "text": "Das Thema Pisten muss die Abhängigkeit deklarieren: DEPENDS ON IlisTour.IhBBergbahnen;"
+    },
+    {
+      "text": "Bahn (EXTERNAL) -- {1..*} IlisTour.IhBBergbahnen.IhBBergbahn;"
+    }
+  ],
+  "solution": "INTERLIS 2.4;\n\nMODEL IlisTour (de) AT \"http://www.interlis.ch/models/ahland\" VERSION \"2026-01\" =\n  TOPIC IhBBergbahnen =\n    CLASS IhBBergbahn =\n      Name: MANDATORY TEXT*100;\n    END IhBBergbahn;\n  END IhBBergbahnen;\n\n  TOPIC IhBAktuell =\n    DEPENDS ON IlisTour.IhBBergbahnen;\n\n    CLASS Zustandsmeldung =\n      Erfasst: MANDATORY INTERLIS.XMLDateTime;\n    END Zustandsmeldung;\n\n    ASSOCIATION =\n      Bahn (EXTERNAL) -<#> {1} IlisTour.IhBBergbahnen.IhBBergbahn;\n      Zustandsmeldung -- {*} Zustandsmeldung;\n    END;\n  END IhBAktuell;\n\n  TOPIC Pisten =\n    DEPENDS ON IlisTour.IhBBergbahnen;\n\n    CLASS Piste =\n      Schwierigkeitsgrad: (blau, rot, schwarz: FINAL) ORDERED;\n    END Piste;\n\n    ASSOCIATION Pistenerschliessung =\n      Bahn (EXTERNAL) -- {1..*} IlisTour.IhBBergbahnen.IhBBergbahn;\n      ErschlossenePiste -- {0..*} Piste;\n    END Pistenerschliessung;\n  END Pisten;\nEND IlisTour.\n",
+  "checks": [
+    {
+      "type": "ili2c-compiles"
+    },
+    {
+      "type": "contains-text",
+      "text": "ASSOCIATION Pistenerschliessung",
+      "message": "Die Beziehung Pistenerschliessung fehlt."
+    },
+    {
+      "type": "contains-text",
+      "text": "Bahn (EXTERNAL) -- {1..*} IlisTour.IhBBergbahnen.IhBBergbahn;",
+      "message": "Die Rolle Bahn stimmt noch nicht."
+    },
+    {
+      "type": "contains-text",
+      "text": "ErschlossenePiste -- {0..*} Piste;",
+      "message": "Die Rolle ErschlossenePiste fehlt."
+    }
+  ],
+  "reflection": {
+    "question": "Warum ist hier eine Assoziation passender als eine Komposition?"
+  }
+}

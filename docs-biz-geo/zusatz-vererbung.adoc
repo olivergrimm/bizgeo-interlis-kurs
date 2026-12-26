@@ -1,0 +1,6 @@
+= Zusatzübung 3: Vererbung
+:doctype: book
+
+Bahn, Bergbahn und Tramlinie: Gemeinsamkeiten in einer abstrakten Oberklasse bündeln.
+
+interlis-lab::labs/zusatz-vererbung.json[storage-key=bizgeo-03-vererbung,title="Zusatzübung 3: Vererbung"]

@@ -1,0 +1,37 @@
+{
+  "id": "bizgeo-ue04-korrigieren",
+  "title": "Übung 4: IlisTour korrigieren",
+  "type": "challenge",
+  "level": "beginner",
+  "goal": "Du kannst Wertebereiche anpassen und die Auswirkung auf die Daten beurteilen.",
+  "explanation": "Die Schreibweise eines Zahlenbereichs legt auch die Genauigkeit fest: -30.0 .. 50.0 erlaubt eine Nachkommastelle, -30 .. 50 nur ganze Zahlen.",
+  "task": "Korrigiere zwei Punkte: Ein Betriebsentscheid kann ja, nein oder pendent sein. Die Temperatur wird nur in ganzen Grad von -30 bis 50 erfasst. Diskutiert die Auswirkung der Anpassung.",
+  "initialCode": "INTERLIS 2.4;\n\n!! ===== Ersatzmodelle: stark vereinfacht, bitte nicht ändern =====\n!! Der Compiler im Browser kann die offiziellen Basismodelle nicht laden.\n\nTYPE MODEL Units (en) AT \"http://www.interlis.ch/models\" VERSION \"2012-02-20\" =\n  UNIT\n    Minute [min] = 60 [INTERLIS.s];\n    Hour [h] = 60 [min];\n    Day [d] = 24 [h];\n    Kilometer [km] = 1000 [INTERLIS.m];\n    Velocity (ABSTRACT) = (INTERLIS.LENGTH/INTERLIS.TIME);\n    Kilometer_per_Hour [kmh] EXTENDS Velocity = (km/h);\n    Degree_Celsius [oC] = FUNCTION // oC+273.15 // [INTERLIS.K];\n    CountedObjects EXTENDS INTERLIS.DIMENSIONLESS;\n    Percent = 0.01 [CountedObjects];\n    SwissFrancs [CHF] EXTENDS INTERLIS.MONEY;\nEND Units.\n\n!! ===== Ab hier beginnt die Übung =====\n\nMODEL IlisTour (de) AT \"http://www.interlis.ch/models/ahland\" VERSION \"2026-01\" =\n  IMPORTS Units;\n\n  TOPIC IhBBetrieb =\n    CLASS Betriebsentscheid =\n      Zeitpunkt: INTERLIS.XMLDateTime;\n      Entscheid: (ja, nein);\n    END Betriebsentscheid;\n  END IhBBetrieb;\n\n  TOPIC IhBAktuell =\n    STRUCTURE Windangabe =\n      Windrichtung: (N, NE, E, SE, S, SW, W, NW) CIRCULAR;\n      Windgeschwindigkeit: MANDATORY 0 .. 200 [Units.kmh];\n    END Windangabe;\n\n    CLASS Zustandsmeldung =\n      Temperatur: MANDATORY -30.0 .. 50.0 [Units.oC];\n      Wind: Windangabe;\n      Wartezeit: 0 .. 200 [Units.min];\n      Erfasst: MANDATORY INTERLIS.XMLDateTime;\n    END Zustandsmeldung;\n  END IhBAktuell;\nEND IlisTour.\n",
+  "hints": [
+    {
+      "text": "Ergänze den Wert in der Aufzählung von Entscheid."
+    },
+    {
+      "text": "Ganze Zahlen schreibst du ohne Nachkommastellen: -30 .. 50."
+    }
+  ],
+  "solution": "INTERLIS 2.4;\n\n!! ===== Ersatzmodelle: stark vereinfacht, bitte nicht ändern =====\n!! Der Compiler im Browser kann die offiziellen Basismodelle nicht laden.\n\nTYPE MODEL Units (en) AT \"http://www.interlis.ch/models\" VERSION \"2012-02-20\" =\n  UNIT\n    Minute [min] = 60 [INTERLIS.s];\n    Hour [h] = 60 [min];\n    Day [d] = 24 [h];\n    Kilometer [km] = 1000 [INTERLIS.m];\n    Velocity (ABSTRACT) = (INTERLIS.LENGTH/INTERLIS.TIME);\n    Kilometer_per_Hour [kmh] EXTENDS Velocity = (km/h);\n    Degree_Celsius [oC] = FUNCTION // oC+273.15 // [INTERLIS.K];\n    CountedObjects EXTENDS INTERLIS.DIMENSIONLESS;\n    Percent = 0.01 [CountedObjects];\n    SwissFrancs [CHF] EXTENDS INTERLIS.MONEY;\nEND Units.\n\n!! ===== Ab hier beginnt die Übung =====\n\nMODEL IlisTour (de) AT \"http://www.interlis.ch/models/ahland\" VERSION \"2026-01\" =\n  IMPORTS Units;\n\n  TOPIC IhBBetrieb =\n    CLASS Betriebsentscheid =\n      Zeitpunkt: INTERLIS.XMLDateTime;\n      Entscheid: (ja, nein, pendent);\n    END Betriebsentscheid;\n  END IhBBetrieb;\n\n  TOPIC IhBAktuell =\n    STRUCTURE Windangabe =\n      Windrichtung: (N, NE, E, SE, S, SW, W, NW) CIRCULAR;\n      Windgeschwindigkeit: MANDATORY 0 .. 200 [Units.kmh];\n    END Windangabe;\n\n    CLASS Zustandsmeldung =\n      Temperatur: MANDATORY -30 .. 50 [Units.oC];\n      Wind: Windangabe;\n      Wartezeit: 0 .. 200 [Units.min];\n      Erfasst: MANDATORY INTERLIS.XMLDateTime;\n    END Zustandsmeldung;\n  END IhBAktuell;\nEND IlisTour.\n",
+  "checks": [
+    {
+      "type": "ili2c-compiles"
+    },
+    {
+      "type": "contains-text",
+      "text": "(ja, nein, pendent)",
+      "message": "Im Betriebsentscheid fehlt der Wert pendent."
+    },
+    {
+      "type": "contains-text",
+      "text": "MANDATORY -30 .. 50 [Units.oC];",
+      "message": "Die Temperatur soll ganzzahlig von -30 bis 50 sein."
+    }
+  ],
+  "reflection": {
+    "question": "Was passiert mit bereits erfassten Daten wie -2.5 Grad? Ist das Ergänzen von pendent ebenso heikel?"
+  }
+}

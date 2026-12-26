@@ -1,0 +1,34 @@
+site:
+  title: learn.interlis.guru
+  url: https://olivergrimm.github.io/bizgeo-interlis-kurs
+  default_language: de
+
+output:
+  dir: ./site
+  clean: true
+
+ui:
+  theme: default
+  show_version_badge: false
+  show_edit_link: false
+  show_source_link: false
+  syntax_highlighting: prism
+  version_switch_mode: start_page
+  search_language_mode: multilingual_safe
+  sidebar_toc_depth: 2
+  content_toc: off
+  content_section_numbers: on
+
+content:
+  sources:
+    - id: biz-geo-interlis
+      display_name: BIZ-Geo INTERLIS (B5 Geomatik+IT)
+      url: file:///d:/_SOURCE/bizgeo-interlis-kurs
+      branches:
+        - name: main
+          display_version: v1.0.0
+      start_path: ./docs-biz-geo
+      default_version: main
+      navigation:
+        file: nav.yml
+      start_page: index.adoc

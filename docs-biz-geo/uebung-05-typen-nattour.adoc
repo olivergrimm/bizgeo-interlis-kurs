@@ -1,0 +1,6 @@
+= Übung 5: Typen in NatTour.ili analysieren
+:doctype: book
+
+Analysiere in NatTour möglichst viele Typ-Zuweisungen und erläutere sie mit Kommentaren möglichst präzis.
+
+interlis-lab::labs/uebung-05-typen-nattour.json[storage-key=bizgeo-ue05-typen-nattour,title="Übung 5: Typen in NatTour.ili analysieren"]

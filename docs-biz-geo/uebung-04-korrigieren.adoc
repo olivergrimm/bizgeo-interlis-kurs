@@ -1,0 +1,6 @@
+= Übung 4: IlisTour korrigieren
+:doctype: book
+
+Korrigiere zwei Punkte in IlisTour und diskutiert die Auswirkung der Anpassung.
+
+interlis-lab::labs/uebung-04-korrigieren.json[storage-key=bizgeo-ue04-korrigieren,title="Übung 4: IlisTour korrigieren"]
