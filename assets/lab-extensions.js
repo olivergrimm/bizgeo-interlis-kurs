@@ -145,6 +145,88 @@ function trackStatus(lab, requiredKey) {
   }
 }
 
+// Farben der Statusanzeige und des Toasts. Andere Texte ("Prüft...") bleiben neutral.
+const STATUS_COLORS = {
+  "Vorherige Übung offen": "red",
+  "Modell kompiliert noch nicht": "red",
+  "Fehler": "red",
+  "Bereit": "orange",
+  "Kompiliert, Aufgabe noch offen": "orange",
+  "Modell kompiliert erfolgreich": "green",
+};
+
+const COLORS = {
+  red: { background: "#c62828", text: "#ffffff" },
+  orange: { background: "#ffa000", text: "#1f1300" },
+  green: { background: "#2e7d32", text: "#ffffff" },
+};
+
+const BADGE_CSS = Object.entries(COLORS).map(([name, c]) => `
+  .status-line[data-color="${name}"] {
+    background: ${c.background}; border-color: ${c.background}; color: ${c.text};
+    padding: 0.4rem 0.8rem; border-radius: 999px; font-weight: 600;
+  }
+  .status-line[data-color="${name}"] span:not(.status-dot) { color: ${c.text}; }
+  .status-line[data-color="${name}"] .status-dot { background: ${c.text}; }`).join("");
+
+let toast;
+let toastTimer;
+
+function showToast(message, color) {
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.setAttribute("role", "status");
+    toast.style.cssText = "position:fixed;top:1rem;right:1rem;z-index:1000;max-width:22rem;"
+      + "padding:0.8rem 1.2rem;border-radius:0.5rem;font-weight:600;cursor:pointer;"
+      + "box-shadow:0 6px 20px rgba(0,0,0,0.25);transition:opacity 0.3s,transform 0.3s;";
+    toast.addEventListener("click", hideToast);
+    document.body.append(toast);
+  }
+  toast.textContent = message;
+  toast.style.background = COLORS[color].background;
+  toast.style.color = COLORS[color].text;
+  toast.style.opacity = "1";
+  toast.style.transform = "none";
+  toast.style.pointerEvents = "auto";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, 4000);
+}
+
+function hideToast() {
+  toast.style.opacity = "0";
+  toast.style.transform = "translateY(-0.5rem)";
+  toast.style.pointerEvents = "none";
+}
+
+const shownStatus = new WeakMap();
+
+// Toasts erst, wenn die Vorbedingung bekannt ist, sonst blitzt "Bereit" auf.
+function colorStatus(lab, announce) {
+  const line = lab.shadowRoot.querySelector(".status-line");
+  if (!line) {
+    return;
+  }
+  if (!lab.shadowRoot.querySelector("style[data-status-colors]")) {
+    const style = document.createElement("style");
+    style.dataset.statusColors = "";
+    style.textContent = BADGE_CSS;
+    lab.shadowRoot.append(style);
+  }
+  const label = line.textContent.trim();
+  const color = STATUS_COLORS[label];
+  if (color) {
+    line.dataset.color = color;
+  } else {
+    delete line.dataset.color;
+  }
+  if (announce && shownStatus.get(lab) !== label) {
+    shownStatus.set(lab, label);
+    if (color) {
+      showToast(label, color);
+    }
+  }
+}
+
 function extend(lab, previousKey) {
   const toolbar = lab.shadowRoot.querySelector(".toolbar");
   if (!toolbar || toolbar.querySelector("[data-extension]")) {
@@ -166,9 +248,11 @@ customElements.whenDefined("interlis-lab").then(() => {
   const previousKey = previousStorageKey().catch(() => null);
   for (const lab of document.querySelectorAll("interlis-lab")) {
     let requiredKey = null;
+    let resolved = false;
     const update = () => {
       extend(lab, previousKey);
       trackStatus(lab, requiredKey);
+      colorStatus(lab, resolved);
     };
     // Die Toolbar entsteht erst, wenn die Lektion geladen ist.
     new MutationObserver(update)
@@ -178,6 +262,7 @@ customElements.whenDefined("interlis-lab").then(() => {
       .catch(() => null)
       .then((key) => {
         requiredKey = key;
+        resolved = true;
         update();
       });
   }
