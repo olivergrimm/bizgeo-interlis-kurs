@@ -31,6 +31,8 @@ items:
     page: uebung-14-eindeutigkeit.adoc
   - title: "Übung 15 - OID als UUID"
     page: uebung-15-oid-uuid.adoc
+  - title: "Miniprojekt - Eigenes Modell"
+    page: miniprojekt.adoc
   - title: "Zusatzübung 1 - Klassen und Attribute"
     page: zusatz-klasse-und-attribute.adoc
   - title: "Zusatzübung 2 - Aufzählungen"

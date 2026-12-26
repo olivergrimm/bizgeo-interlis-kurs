@@ -24,6 +24,10 @@ Die Nummerierung entspricht den Übungen in den Kursfolien.
 - xref:uebung-14-eindeutigkeit.adoc[Übung 14: Eindeutigkeit der Namen]
 - xref:uebung-15-oid-uuid.adoc[Übung 15: OID als UUID]
 
+== Miniprojekt
+
+- xref:miniprojekt.adoc[Miniprojekt: Eigenes Modell]
+
 == Zusatzübungen
 
 - xref:zusatz-klasse-und-attribute.adoc[Zusatzübung 1: Klassen und Attribute]

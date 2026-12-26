@@ -1,0 +1,8 @@
+= Miniprojekt: Eigenes Modell
+:doctype: book
+
+Entwickelt hier euer INTERLIS-Modell zum Miniprojekt und prüft es mit «Compile».
+
+NOTE: Euer Stand wird nur in diesem Browser auf diesem Gerät gespeichert. Sichert ihn regelmässig mit «Export (.ili)» und gebt diese Datei ab.
+
+interlis-lab::labs/miniprojekt.json[storage-key=bizgeo-miniprojekt,title="Miniprojekt: Eigenes Modell"]

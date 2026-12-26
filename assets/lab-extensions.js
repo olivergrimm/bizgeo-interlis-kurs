@@ -74,7 +74,8 @@ function extend(lab, previousKey) {
   toolbar.append(exportButton);
 
   previousKey.then((key) => {
-    if (key) {
+    // Im Miniprojekt würde "Übernehmen" die Arbeit des Teams überschreiben.
+    if (key && lab.getAttribute("storage-key") !== "bizgeo-miniprojekt") {
       toolbar.append(button("Vorherige Übung übernehmen", () => adoptPrevious(lab, key)));
     }
   });
